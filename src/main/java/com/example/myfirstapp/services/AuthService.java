@@ -1,5 +1,6 @@
 package com.example.myfirstapp.services;
 
+import com.example.myfirstapp.dtos.LoginResponse;
 import com.example.myfirstapp.models.test.User;
 import com.example.myfirstapp.repositories.test.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,12 +24,17 @@ public class AuthService {
         this.jwt = jwt;
     }
 
-    public String login(String email, String password) {
+    public LoginResponse login(String email, String password) {
         User user = repo.findByEmail(email)
                 .orElseThrow();
 
         if (encoder.matches(password, user.getPassword())) {
-            return jwt.generateToken(email);
+            String token = jwt.generateToken(email);
+            return new LoginResponse(
+                    "Login successful",
+                    token,
+                    user.getEmail()
+            );
         }
 
         throw new RuntimeException("Invalid login");

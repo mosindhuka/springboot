@@ -1,5 +1,6 @@
 package com.example.myfirstapp.controllers;
 
+import com.example.myfirstapp.dtos.LoginResponse;
 import com.example.myfirstapp.models.test.User;
 import com.example.myfirstapp.services.AuthService;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,7 +20,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody User user) {
+    public LoginResponse login(@RequestBody User user) {
         return service.login(user.getEmail(), user.getPassword());
     }
 }
